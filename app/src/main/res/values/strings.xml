@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Lynx Experiments</string>
+    <string name="app_name">Experiments</string>
     <string name="title_activity_lynx_form_demo">Lynx Form Demo</string>
     <string name="title_activity_lynx_network_bundle">Lynx Network Bundle</string>
+    <string name="title_activity_open_lynx_bundle_url">Open Lynx Bundle from URL</string>
 </resources>

@@ -5,22 +5,32 @@ import com.lynx.tasm.resourceprovider.LynxResourceRequest
 import com.lynx.tasm.resourceprovider.LynxResourceResponse
 import com.lynx.tasm.resourceprovider.template.LynxTemplateResourceFetcher
 import com.lynx.tasm.resourceprovider.template.TemplateProviderResult
-import retrofit2.http.GET
 
 class MyTemplateResourceFetcher: LynxTemplateResourceFetcher() {
     override fun fetchTemplate(
-        p0: LynxResourceRequest?,
-        p1: LynxResourceCallback<TemplateProviderResult>?
+        request: LynxResourceRequest?,
+        resourceCallback: LynxResourceCallback<TemplateProviderResult>?,
     ) {
         print("LynxResourceRequest: ")
-        println(p0?.url)
-        println(p0?.resourceType?.name)
-        println(p0?.params.toString())
+        println(request?.url)
+        println(request?.resourceType?.name)
+        println(request?.params.toString())
 
-        val url = p0?.url
+        val url = request?.url
 
-        if (!url.isNullOrEmpty() && (p1 != null)) {
-            fetchRawBytes(url, { byte -> p1.onResponse(LynxResourceResponse.onSuccess(TemplateProviderResult.fromBinary(byte))) })
+        if (!url.isNullOrEmpty() && (resourceCallback != null)) {
+            fetchRawBytes(
+                url = url,
+                onSuccess = { byte ->
+                    resourceCallback.onResponse(
+                        LynxResourceResponse
+                            .onSuccess(TemplateProviderResult.fromBinary(byte))
+                    )
+                },
+                onError = { error ->
+                    LynxResourceResponse.onFailed(error)
+                }
+            )
         }
     }
 

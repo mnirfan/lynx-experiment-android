@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.internal.ContextUtils.getActivity
 import com.lynx.tasm.LynxBooleanOption
 import com.lynx.tasm.LynxView
 import com.lynx.tasm.LynxViewBuilder
@@ -22,6 +23,15 @@ class LynxNetworkBundle : AppCompatActivity() {
             println("url is empty or null");
             return;
         }
+
+        val statusBarHeight = resources.getDimensionPixelSize(
+            resources.getIdentifier("status_bar_height", "dimen", "android")
+        ) / resources.getDisplayMetrics().density
+
+        val globalProps = mapOf(
+            "status_bar_height" to statusBarHeight,
+        )
+        lynxView.updateGlobalProps(globalProps)
         lynxView.renderTemplateUrl(url, "");
     }
 

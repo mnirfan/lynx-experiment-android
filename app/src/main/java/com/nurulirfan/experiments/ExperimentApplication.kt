@@ -17,6 +17,7 @@ import com.nurulirfan.lynx.accessibilityelements.Button
 import com.nurulirfan.lynx.accessibilityelements.CheckBox
 import com.nurulirfan.lynx.accessibilityelements.PlainView
 import com.nurulirfan.lynx.accessibilityelements.RadioButton
+import com.nurulirfan.lynx.components.PDPProductPrice
 
 class ExperimentApplication : Application() {
 
@@ -59,6 +60,12 @@ class ExperimentApplication : Application() {
         LynxEnv.inst().addBehavior(object : Behavior("plain-view") {
             override fun createUI(context: LynxContext): PlainView {
                 return PlainView(context)
+            }
+        })
+
+        LynxEnv.inst().addBehavior(object: Behavior("product-price") {
+            override fun createUI(context: LynxContext): PDPProductPrice {
+                return PDPProductPrice(context)
             }
         })
 

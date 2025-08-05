@@ -21,7 +21,7 @@ object RawRetrofitClient {
     val api: RawApiService = retrofit.create(RawApiService::class.java)
 }
 
-fun fetchRawBytes(url: String, onSuccess: (ByteArray) -> Unit) {
+fun fetchRawBytes(url: String, onSuccess: (ByteArray) -> Unit, onError: ((Throwable) -> Unit) = {}) {
     val call = RawRetrofitClient.api.downloadRaw(url)
     call.enqueue(object : Callback<ResponseBody> {
         override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
@@ -33,6 +33,7 @@ fun fetchRawBytes(url: String, onSuccess: (ByteArray) -> Unit) {
                 }
             } else {
                 println("Error: ${response.code()}")
+                onError(Throwable("Error fetching raw bytes: ${response.code()} ${response.message()}"))
             }
         }
 

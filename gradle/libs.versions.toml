@@ -1,5 +1,6 @@
 [versions]
 agp = "8.8.2"
+coilCompose = "3.1.0"
 fresco = "2.3.0"
 kotlin = "2.0.0"
 coreKtx = "1.15.0"
@@ -19,12 +20,17 @@ okhttp = "4.9.0"
 primjs = "2.11.1-rc.0"
 appcompat = "1.7.0"
 retrofit = "2.11.0"
+material = "1.12.0"
+activity = "1.10.1"
+constraintlayout = "2.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 animated-base = { module = "com.facebook.fresco:animated-base", version.ref = "fresco" }
 animated-gif = { module = "com.facebook.fresco:animated-gif", version.ref = "fresco" }
 animated-webp = { module = "com.facebook.fresco:animated-webp", version.ref = "fresco" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
 fresco = { module = "com.facebook.fresco:fresco", version.ref = "fresco" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -50,6 +56,9 @@ primjs = { module = "org.lynxsdk.lynx:primjs", version.ref = "primjs" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 webpsupport = { module = "com.facebook.fresco:webpsupport", version.ref = "fresco" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
